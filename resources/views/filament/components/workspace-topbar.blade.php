@@ -7,7 +7,7 @@
 @endphp
 
 <header dir="rtl" class="mb-6 grid grid-cols-1 items-center gap-4 rounded-2xl border border-gray-200 bg-white px-5 py-4 shadow-sm dark:border-white/10 dark:bg-gray-900 md:grid-cols-[1fr_auto_1fr] md:px-7">
-    <div class="flex flex-wrap items-center justify-center gap-3 md:justify-start">
+    <div class="flex items-center justify-self-center md:justify-self-start">
         <a href="{{ $dashboardUrl }}" class="flex items-center text-gray-950 no-underline dark:text-white">
             @include('filament.brand-logo')
         </a>
