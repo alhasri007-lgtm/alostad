@@ -1,0 +1,14 @@
+<IfModule mod_negotiation.c>
+    Options -MultiViews -Indexes
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct access to sensitive project files
+    RewriteRule ^(\.env|composer\.(json|lock)|package\.json|artisan|phpunit\.xml) - [F,L,NC]
+
+    # Redirect /alostad/ requests to /alostad/public/
+    RewriteCond %{REQUEST_URI} !^/alostad/public(?:/|$) [NC]
+    RewriteRule ^(.*)$ /alostad/public/$1 [R=302,L]
+</IfModule>
