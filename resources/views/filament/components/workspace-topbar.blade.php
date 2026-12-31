@@ -11,19 +11,6 @@
         <a href="{{ $dashboardUrl }}" class="flex items-center text-gray-950 no-underline dark:text-white">
             @include('filament.brand-logo')
         </a>
-
-        @if (! $isDashboard)
-            <div class="flex items-center gap-2 border-r border-gray-200 pr-3 dark:border-white/10">
-                <button type="button" onclick="window.history.back()" class="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 px-3 py-1.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 dark:border-white/10 dark:text-gray-200 dark:hover:bg-white/5">
-                    <x-filament::icon icon="heroicon-m-arrow-right" class="h-4 w-4" />
-                    رجوع
-                </button>
-                <a href="{{ $dashboardUrl }}" class="inline-flex items-center gap-1.5 rounded-xl bg-amber-50 px-3 py-1.5 text-sm font-semibold text-amber-700 no-underline transition hover:bg-amber-100 dark:bg-amber-400/15 dark:text-amber-300 dark:hover:bg-amber-400/25">
-                    <x-filament::icon icon="heroicon-o-home" class="h-4 w-4" />
-                    الرئيسية
-                </a>
-            </div>
-        @endif
     </div>
 
     <div class="order-first text-center md:order-none">
@@ -31,7 +18,17 @@
         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">نتمنى لك يوم عمل موفقاً</p>
     </div>
 
-    <details class="group relative justify-self-center md:justify-self-end">
+    <div class="flex items-center gap-2 justify-self-center md:justify-self-end">
+        @if (! $isDashboard)
+            <button type="button" onclick="window.history.back()" title="رجوع" aria-label="رجوع" class="flex h-10 w-10 items-center justify-center rounded-xl border border-gray-200 text-gray-700 transition hover:bg-gray-50 dark:border-white/10 dark:text-gray-200 dark:hover:bg-white/5">
+                <x-filament::icon icon="heroicon-m-arrow-left" class="h-5 w-5" />
+            </button>
+            <a href="{{ $dashboardUrl }}" title="الرئيسية" aria-label="الرئيسية" class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-700 no-underline transition hover:bg-amber-100 dark:bg-amber-400/15 dark:text-amber-300 dark:hover:bg-amber-400/25">
+                <x-filament::icon icon="heroicon-o-home" class="h-5 w-5" />
+            </a>
+        @endif
+
+        <details class="group relative">
         <summary class="flex cursor-pointer list-none items-center gap-2 rounded-xl border border-gray-200 px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 dark:border-white/10 dark:text-gray-200 dark:hover:bg-white/5">
             <x-filament::icon icon="heroicon-o-user-circle" class="h-5 w-5" />
             <span>{{ $user?->name }}</span>
@@ -51,4 +48,5 @@
             </form>
         </div>
     </details>
+    </div>
 </header>
