@@ -49,7 +49,7 @@ class Dashboard extends BaseDashboard
 
         if (! $isGlobal && $user) {
             $roleLabels = $user->branchAssignments()
-                ->whereIn('branch_id', $branches->modelKeys())
+                ->whereIn('branch_id', $branches->pluck('id'))
                 ->with('roles')
                 ->get()
                 ->flatMap(fn ($assignment) => $assignment->roles->pluck('label'))
