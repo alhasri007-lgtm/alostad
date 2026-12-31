@@ -65,7 +65,9 @@ class BranchReportResource extends Resource
                 ->disk('public')
                 ->directory('branch-reports')
                 ->acceptedFileTypes(['application/pdf', 'image/*'])
-                ->maxSize(5120),
+                ->maxSize(5120)
+                ->openable()
+                ->downloadable(),
             Textarea::make('approval_notes')
                 ->label('رد المدير العام')
                 ->rows(4)
@@ -109,6 +111,18 @@ class BranchReportResource extends Resource
             ])
             ->recordActions([
                 ViewAction::make()->label('عرض'),
+                Action::make('attachments')
+                    ->label('المرفقات')
+                    ->icon(Heroicon::OutlinedEye)
+                    ->color('info')
+                    ->visible(fn (CompanyDailyReport $record): bool => filled($record->attachments))
+                    ->modalHeading(fn (CompanyDailyReport $record): string => 'مرفقات التقرير: ' . $record->title)
+                    ->modalWidth('4xl')
+                    ->modalSubmitAction(false)
+                    ->modalCancelActionLabel('إغلاق')
+                    ->modalContent(fn (CompanyDailyReport $record) => view('filament.resources.branch-reports.attachments-modal', [
+                        'attachments' => $record->attachments ?? [],
+                    ])),
                 EditAction::make()
                     ->label('تعديل')
                     ->visible(fn (CompanyDailyReport $record): bool => static::canEdit($record)),
