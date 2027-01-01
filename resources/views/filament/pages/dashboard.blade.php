@@ -35,7 +35,7 @@
             </div>
 
             @if ($companies->isNotEmpty())
-                <div class="space-y-6">
+                <div class="space-y-8">
                     @foreach ($companies as $company)
                         <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-gray-900">
                             <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-4 dark:border-white/10">
