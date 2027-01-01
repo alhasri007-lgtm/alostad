@@ -58,9 +58,9 @@
                             </div>
 
                             @if ($company->branches->isNotEmpty())
-                                <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
                                     @foreach ($company->branches as $branch)
-                                        <article class="group flex flex-col rounded-xl border border-gray-200 bg-gray-50/50 p-4 transition duration-200 hover:border-amber-400 hover:bg-white hover:shadow-md dark:border-white/10 dark:bg-white/5 dark:hover:border-amber-400/70 dark:hover:bg-gray-900">
+                                        <article class="group flex flex-col rounded-xl border border-gray-200 bg-gray-50/50 p-6 transition duration-200 hover:border-amber-400 hover:bg-white hover:shadow-md dark:border-white/10 dark:bg-white/5 dark:hover:border-amber-400/70 dark:hover:bg-gray-900">
                                             <div class="flex items-start justify-between gap-3">
                                                 <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300">
                                                     <x-filament::icon icon="heroicon-o-building-storefront" class="h-5 w-5" />
