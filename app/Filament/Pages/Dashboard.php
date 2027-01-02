@@ -4,6 +4,7 @@ namespace App\Filament\Pages;
 
 use App\Filament\Resources\Branches\BranchResource;
 use App\Filament\Resources\Companies\CompanyResource;
+use App\Filament\Resources\Employees\EmployeeResource;
 use App\Filament\Resources\Roles\RoleResource;
 use App\Filament\Resources\Users\UserResource;
 use App\Models\Branch;
@@ -85,6 +86,15 @@ class Dashboard extends BaseDashboard
                 'description' => 'إدارة الحسابات وإسناد الفروع والأدوار.',
                 'icon' => 'heroicon-o-users',
                 'url' => UserResource::getUrl('index'),
+            ];
+        }
+
+        if (EmployeeResource::canViewAny()) {
+            $adminCards[] = [
+                'label' => 'الموارد البشرية',
+                'description' => 'إدارة الموظفين وربطهم بالفروع والمستودعات.',
+                'icon' => 'heroicon-o-user-group',
+                'url' => EmployeeResource::getUrl('index'),
             ];
         }
 

@@ -38,28 +38,46 @@ class EmployeeForm
                         ->preload()
                         ->live()
                         ->afterStateUpdated(function (Set $set): void {
-                            $set('branch_id', CompanyScope::currentBranchId());
+                            $set('branches', []);
+                            $set('warehouses', []);
                             $set('job_title_id', null);
                         })
                         ->required()
                         ->rule(fn () => CompanyScope::companyIdRule()),
-                    Select::make('branch_id')
-                        ->label('الفرع')
-                        ->options(fn (Get $get): array => filled($companyId = $get('company_id'))
-                            ? CompanyScope::restrictByCompanyId(Branch::query())
-                                ->where('company_id', $companyId)
-                                ->where('is_active', true)
-                                ->orderBy('name')
-                                ->pluck('name', 'id')
-                                ->all()
-                            : [])
-                        ->default(fn (): ?int => CompanyScope::currentBranchId())
+                    Select::make('branches')
+                        ->label('الفروع')
+                        ->multiple()
+                        ->relationship(
+                            name: 'branches',
+                            titleAttribute: 'name',
+                            modifyQueryUsing: fn (Builder $query, Get $get) => filled($companyId = $get('company_id'))
+                                ? CompanyScope::restrictByCompanyId($query)
+                                    ->where('company_id', $companyId)
+                                    ->where('is_active', true)
+                                    ->orderBy('name')
+                                : $query->whereRaw('1 = 0'),
+                        )
                         ->searchable()
                         ->preload()
-                        ->live()
-                        ->required()
                         ->disabled(fn (Get $get): bool => blank($get('company_id')))
-                        ->rule(fn (Get $get) => CompanyScope::branchIdRule($get('company_id'))),
+                        ->helperText('يمكنك اختيار فرع واحد أو أكثر، أو تركه فارغاً إذا كان الموظف مرتبطاً بمستودع فقط.'),
+                    Select::make('warehouses')
+                        ->label('المستودعات')
+                        ->multiple()
+                        ->relationship(
+                            name: 'warehouses',
+                            titleAttribute: 'name',
+                            modifyQueryUsing: fn (Builder $query, Get $get) => filled($companyId = $get('company_id'))
+                                ? CompanyScope::restrictByCompanyId($query)
+                                    ->where('company_id', $companyId)
+                                    ->where('is_active', true)
+                                    ->orderBy('name')
+                                : $query->whereRaw('1 = 0'),
+                        )
+                        ->searchable()
+                        ->preload()
+                        ->disabled(fn (Get $get): bool => blank($get('company_id')))
+                        ->helperText('يمكنك اختيار مستودع واحد أو أكثر، أو ربط الموظف بفروع ومستودعات معاً.'),
                     Select::make('job_title_id')
                         ->label('المسمى الوظيفي')
                         ->options(fn (Get $get): array => JobTitle::query()
