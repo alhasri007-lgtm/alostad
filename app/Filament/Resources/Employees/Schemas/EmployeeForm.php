@@ -124,6 +124,7 @@ class EmployeeForm
                     TextInput::make('email')
                         ->label('البريد الإلكتروني')
                         ->email()
+                        ->required(fn (Get $get): bool => (bool) $get('create_user_account'))
                         ->maxLength(255),
                     TextInput::make('phone')
                         ->label('رقم الهاتف')
@@ -192,6 +193,19 @@ class EmployeeForm
                             }
                         })
                         ->unique(table: 'employees', column: 'user_id', ignoreRecord: true),
+                    Toggle::make('create_user_account')
+                        ->label('إنشاء حساب دخول جديد للموظف')
+                        ->live()
+                        ->visible(fn (string $operation, Get $get): bool => $operation === 'create' && blank($get('user_id')))
+                        ->helperText('يُستخدم البريد الإلكتروني أعلاه لإنشاء حساب دخول جديد وربطه بالموظف مباشرة.'),
+                    TextInput::make('account_password')
+                        ->label('كلمة مرور الحساب')
+                        ->password()
+                        ->revealable()
+                        ->minLength(8)
+                        ->maxLength(255)
+                        ->required(fn (Get $get): bool => (bool) $get('create_user_account'))
+                        ->visible(fn (string $operation, Get $get): bool => $operation === 'create' && (bool) $get('create_user_account')),
                     CheckboxList::make('role_ids')
                         ->label('أدوار الصلاحيات')
                         ->options(fn (): array => Role::query()
@@ -202,7 +216,7 @@ class EmployeeForm
                         ->searchable()
                         ->bulkToggleable()
                         ->columns(2)
-                        ->visible(fn (Get $get): bool => filled($get('user_id')))
+                        ->visible(fn (Get $get): bool => filled($get('user_id')) || (bool) $get('create_user_account'))
                         ->helperText('تعكس هذه القائمة أدوار المستخدم المرتبط؛ عند ربط مستخدم جديد بدون تحديد أدوار تُطبق الأدوار الافتراضية للمسمى الوظيفي، وتغيير المستخدم لا يمسح أدوار المستخدم السابق.'),
                 ]),
         ]);

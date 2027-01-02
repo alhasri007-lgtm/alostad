@@ -33,8 +33,8 @@ class UserForm
                 CheckboxList::make('roles')->label('الأدوار')->relationship(
                     name: 'roles', titleAttribute: 'label',
                     modifyQueryUsing: fn (Builder $query): Builder => CompanyScope::canChooseAnyCompany()
-                        ? $query->whereIn('name', ['system-admin', 'super_admin'])
-                        : $query->whereRaw('1 = 0'),
+                        ? $query->orderBy('label')
+                        : $query->where('name', '!=', 'system-admin')->orderBy('label'),
                 )->searchable()->bulkToggleable()->columns(2),
             ]),
         ]);
